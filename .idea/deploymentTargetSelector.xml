@@ -3,11 +3,11 @@
   <component name="deploymentTargetSelector">
     <selectionStates>
       <SelectionState runConfigName="GPSDrain">
-        <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-07-04T10:14:40.240357389Z">
+        <option name="selectionMode" value="DIALOG" />
+        <DropdownSelection timestamp="2026-12-09T15:25:08.428140992Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=R58M95Q36ZL" />
+              <DeviceId pluginId="PhysicalDevice" identifier="serial=ce091719d290250304" />
             </handle>
           </Target>
         </DropdownSelection>
@@ -15,7 +15,17 @@
           <targets>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=R58M95Q36ZL" />
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce01182118d5b02a0c" />
+              </handle>
+            </Target>
+            <Target type="DEFAULT_BOOT">
+              <handle>
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce11160bc1ce7d1705" />
+              </handle>
+            </Target>
+            <Target type="DEFAULT_BOOT">
+              <handle>
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce12160c4dac273705" />
               </handle>
             </Target>
             <Target type="DEFAULT_BOOT">
@@ -33,26 +43,11 @@
                 <DeviceId pluginId="PhysicalDevice" identifier="serial=ce091719d290250304" />
               </handle>
             </Target>
-            <Target type="DEFAULT_BOOT">
-              <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce01182118d5b02a0c" />
-              </handle>
-            </Target>
-            <Target type="DEFAULT_BOOT">
-              <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce12160c4dac273705" />
-              </handle>
-            </Target>
-            <Target type="DEFAULT_BOOT">
-              <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce11160bc1ce7d1705" />
-              </handle>
-            </Target>
           </targets>
         </DialogSelection>
       </SelectionState>
       <SelectionState runConfigName="app">
-        <option name="selectionMode" value="DROPDOWN" />
+        <option name="selectionMode" value="DIALOG" />
         <DropdownSelection timestamp="2026-06-24T15:01:42.895916886Z">
           <Target type="DEFAULT_BOOT">
             <handle>
@@ -64,7 +59,12 @@
           <targets>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=R58M95Q36ZL" />
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce01182118d5b02a0c" />
+              </handle>
+            </Target>
+            <Target type="DEFAULT_BOOT">
+              <handle>
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce11160bc1ce7d1705" />
               </handle>
             </Target>
             <Target type="DEFAULT_BOOT">
@@ -74,27 +74,17 @@
             </Target>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce0117119076d82a0c" />
-              </handle>
-            </Target>
-            <Target type="DEFAULT_BOOT">
-              <handle>
                 <DeviceId pluginId="PhysicalDevice" identifier="serial=ce091609ec79190d04" />
               </handle>
             </Target>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce091609f2237a1904" />
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce0117119076d82a0c" />
               </handle>
             </Target>
             <Target type="DEFAULT_BOOT">
               <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce01182118d5b02a0c" />
-              </handle>
-            </Target>
-            <Target type="DEFAULT_BOOT">
-              <handle>
-                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce11160bc1ce7d1705" />
+                <DeviceId pluginId="PhysicalDevice" identifier="serial=ce091719d290250304" />
               </handle>
             </Target>
           </targets>

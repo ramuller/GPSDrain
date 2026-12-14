@@ -66,6 +66,9 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import kotlin.text.get
 import net.ramuller.gpsdrain.BuildConfig
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.DecimalFormat
 
 lateinit var appContext: Context
 
@@ -107,6 +110,17 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
+            }
+            // Start service by default
+            if (false) {
+                val prefs =
+                    appContext.getSharedPreferences("gps_drain_config", Context.MODE_PRIVATE)
+                startGpsService(
+                    prefs.getInt("port", 2768),
+                    prefs.getInt("start", 128),
+                    prefs.getInt("end", 140),
+                    "192.168.231"
+                )
             }
         }
     }
@@ -180,10 +194,12 @@ fun GPSDrain(
     val prefs = context.getSharedPreferences("gps_drain_config", Context.MODE_PRIVATE)
 
     var portText by remember { mutableStateOf(prefs.getInt("port", 2768).toString()) }
-    var startOctetText by remember { mutableStateOf(prefs.getInt("startOctet", 124).toString()) }
-    var endOctetText by remember { mutableStateOf(prefs.getInt("endOctet", 129).toString()) }
+    var startOctetText by remember { mutableStateOf(prefs.getInt("startOctet", 128).toString()) }
+    var endOctetText by remember { mutableStateOf(prefs.getInt("endOctet", 140).toString()) }
     var subnetPrefix by remember { mutableStateOf("192.168.231") }
     var subnetPrefixText by remember { mutableStateOf(prefs.getInt("subnetPrefix", 128).toString()) }
+    // Default state of the GPSDrain service
+    // var gpsServiceRunning by remember { mutableStateOf(true) }
     var gpsServiceRunning by remember { mutableStateOf(false) }
 
     val logMessages = remember { mutableStateListOf<String>() }
@@ -295,7 +311,8 @@ fun GPSDrain(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement =
+                                    Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = subnetPrefixText,
                     onValueChange = {
@@ -335,11 +352,19 @@ fun GPSDrain(
                     label = { Text("Packages") },
                     readOnly = true,
                     modifier = Modifier
-                        .weight(25f)
+                        .weight(30f)
                         .padding(vertical = 4.dp)
                 )
+                val formattedLatitude = remember(latitude) {
+                    try {
+                        val bd = BigDecimal(latitude.toDouble()).setScale(4, RoundingMode.HALF_UP)
+                        bd.stripTrailingZeros().toPlainString()
+                    } catch (e: Exception) {
+                        "NA"
+                    }
+                }
                 OutlinedTextField(
-                    value = latitude,
+                    value = formattedLatitude,
                     onValueChange = {}, // read-only
                     label = { Text("Latitude") },
                     readOnly = true,
@@ -347,8 +372,16 @@ fun GPSDrain(
                         .weight(40f)
                         .padding(vertical = 4.dp)
                 )
+                val formattedLongitude = remember(longitude) {
+                    try {
+                        val bd = BigDecimal(longitude.toDouble()).setScale(5, RoundingMode.HALF_UP)
+                        bd.stripTrailingZeros().toPlainString()
+                    } catch (e: Exception) {
+                        "NA"
+                    }
+                }
                 OutlinedTextField(
-                    value = longitude,
+                    value = formattedLongitude,
                     onValueChange = {}, // read-only
                     label = { Text("Longitude") },
                     readOnly = true,
